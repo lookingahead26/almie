@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almiê — Plano Estratégico de Receita · 3 Meses</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #F5F0EB;
+  --surface:   #FDFAF7;
+  --border:    #E0D8CF;
+  --border-md: #C8BDB0;
+  --sand:      #B8A898;
+  --taupe:     #8A7968;
+  --umber:     #5C4A38;
+  --espresso:  #2A1E14;
+  --gold:      #B09060;
+  --gold-lt:   #C8A870;
+  --sage:      #7A9478;
+  --white:     #FDFAF7;
+  --danger-bg: #F5EDEA; --danger-bd: #C06850; --danger-tx: #8A3820;
+  --warn-bg:   #F5F0E4; --warn-bd:   #B09060; --warn-tx:   #7A6030;
+  --ok-bg:     #EAF0E8; --ok-bd:     #6A9868; --ok-tx:     #3A6838;
+  --info-bg:   #E8EEF5; --info-bd:   #6880A8; --info-tx:   #384870;
+  --r: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--espresso);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--espresso);
+  padding: 4rem 3rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 79px,
+    rgba(255,255,255,.025) 79px,
+    rgba(255,255,255,.025) 80px
+  );
+  pointer-events: none;
+}
+.header-inner { max-width: 980px; margin: 0 auto; position: relative; }
+
+.brand-line {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  margin-bottom: .5rem;
+}
+.header h1 em {
+  font-style: normal;
+  color: var(--gold-lt);
+  font-weight: 600;
+}
+.header-sub {
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(253,250,247,.4);
+  letter-spacing: .03em;
+  margin-top: .75rem;
+}
+.header-meta {
+  display: flex;
+  gap: 0;
+  margin-top: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding-top: 1.5rem;
+  flex-wrap: wrap;
+}
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 2.5rem;
+  margin-right: 2.5rem;
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.meta-item:last-child { border-right: none; }
+.meta-label {
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(253,250,247,.3);
+  font-weight: 400;
+}
+.meta-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--gold-lt);
+  letter-spacing: -.01em;
+}
+
+/* ── NAV ── */
+.nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-btn {
+  padding: .9rem 1.1rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .03em;
+  color: var(--sand);
+  background: none;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .15s, border-color .15s;
+}
+.nav-btn:hover { color: var(--umber); }
+.nav-btn.active {
+  color: var(--espresso);
+  border-bottom-color: var(--gold);
+  font-weight: 500;
+}
+
+/* ── LAYOUT ── */
+.main { max-width: 980px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+.section { display: none; animation: fadeUp .25s ease; }
+.section.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+
+/* ── TYPOGRAPHY ── */
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  color: var(--espresso);
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  margin-bottom: .5rem;
+}
+.section-title em {
+  font-style: normal;
+  color: var(--umber);
+  font-weight: 600;
+}
+.section-intro {
+  font-size: 13.5px;
+  font-weight: 300;
+  color: var(--taupe);
+  max-width: 580px;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+  padding-left: 1rem;
+  border-left: 1.5px solid var(--gold);
+}
+
+/* ── SECTION HEADERS ── */
+.sh {
+  font-family: 'Syne', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--sand);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.sh::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.25rem 1.5rem;
+}
+.card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+.card-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.card-grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1.5rem; }
+
+/* ── METRIC CARDS ── */
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.metric-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--border);
+}
+.metric-card.accent::after { background: var(--gold); }
+.metric-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--espresso);
+  letter-spacing: -.03em;
+  line-height: 1;
+  margin-bottom: .3rem;
+}
+.metric-val.danger { color: var(--danger-tx); }
+.metric-val.success { color: var(--ok-tx); }
+.metric-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+.metric-sub { font-size: 11.5px; color: var(--taupe); margin-top: .4rem; line-height: 1.4; }
+
+/* ── BADGES ── */
+.badge {
+  display: inline-block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 2px;
+}
+.badge-gold    { background: var(--warn-bg);   color: var(--warn-tx); }
+.badge-danger  { background: var(--danger-bg); color: var(--danger-tx); }
+.badge-success { background: var(--ok-bg);     color: var(--ok-tx); }
+.badge-info    { background: var(--info-bg);   color: var(--info-tx); }
+.badge-neutral { background: var(--bg);        color: var(--taupe); }
+
+/* ── ALERT BOXES ── */
+.alert-box {
+  border-radius: var(--r);
+  padding: .875rem 1.125rem;
+  margin-bottom: 1rem;
+  border-left: 2px solid;
+}
+.alert-box .al-t {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: .3rem;
+}
+.alert-box .al-b { font-size: 13px; font-weight: 300; line-height: 1.6; }
+.alert-warning { background: var(--warn-bg);   border-color: var(--gold);       }
+.alert-warning .al-t { color: var(--warn-tx); } .alert-warning .al-b { color: var(--umber); }
+.alert-danger  { background: var(--danger-bg); border-color: var(--danger-bd);  }
+.alert-danger .al-t { color: var(--danger-tx); } .alert-danger .al-b { color: var(--espresso); }
+.alert-success { background: var(--ok-bg);     border-color: var(--ok-bd);      }
+.alert-success .al-t { color: var(--ok-tx); } .alert-success .al-b { color: var(--espresso); }
+.alert-neutral { background: var(--bg);        border-color: var(--border-md);  }
+.alert-neutral .al-t { color: var(--umber); } .alert-neutral .al-b { color: var(--espresso); }
+
+/* ── DIVIDERS ── */
+.rule { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+/* ── PHASE BLOCKS ── */
+.phase {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.phase-header { display: flex; align-items: stretch; }
+.phase-number {
+  background: var(--espresso);
+  color: var(--gold-lt);
+  font-family: 'Syne', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  width: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: -.04em;
+}
+.phase-title-area {
+  background: var(--bg);
+  flex: 1;
+  padding: 1.25rem 1.5rem;
+  border-left: 1px solid var(--border);
+}
+.phase-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--sand);
+  margin-bottom: .35rem;
+}
+.phase-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--espresso);
+  letter-spacing: -.01em;
+  line-height: 1.25;
+}
+.phase-meta { display: flex; gap: 2rem; margin-top: .6rem; flex-wrap: wrap; }
+.phase-meta-item { display: flex; flex-direction: column; gap: 2px; }
+.phase-meta-item .l { font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--sand); font-weight: 500; }
+.phase-meta-item .v { font-size: 13px; font-weight: 500; color: var(--espresso); }
+.phase-body { padding: 1.75rem 1.5rem; background: var(--surface); }
+
+/* ── ACTION ITEMS ── */
+.action-list { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+.action-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--espresso);
+  line-height: 1.55;
+}
+.action-dot {
+  width: 17px; height: 17px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-weight: 700;
+}
+.dot-gold  { background: var(--gold);   color: #fff; }
+.dot-umber { background: var(--umber);  color: #fff; }
+.dot-sage  { background: var(--sage);   color: #fff; }
+.action-item strong { font-weight: 500; }
+.action-item em { font-style: normal; color: var(--taupe); }
+
+/* ── TRACKER TABLE ── */
+.tracker { display: flex; flex-direction: column; }
+.tracker-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+}
+.tracker-row:last-child { border-bottom: none; }
+.tracker-cell {
+  padding: .8rem 1rem;
+  border-right: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--espresso);
+  line-height: 1.5;
+}
+.tracker-cell:last-child { border-right: none; }
+.tracker-cell.label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--taupe);
+  background: var(--bg);
+}
+.tracker-head {
+  background: var(--espresso);
+  color: rgba(253,250,247,.5);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding: .55rem 1rem;
+}
+
+/* ── CHANNEL ROWS ── */
+.channel-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--bg);
+}
+.channel-row:last-child { border-bottom: none; }
+.channel-name { font-size: 13px; font-weight: 400; color: var(--espresso); min-width: 150px; }
+.channel-bar-bg { flex: 1; height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden; }
+.channel-bar-fill { height: 4px; border-radius: 2px; }
+.channel-score { font-size: 12px; color: var(--taupe); min-width: 28px; text-align: right; }
+
+/* ── INFLUENCER TABLE ── */
+.inf-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.inf-table th {
+  text-align: left;
+  font-size: 9px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--sand);
+  padding: .55rem .875rem;
+  background: var(--bg);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+}
+.inf-table td {
+  padding: .65rem .875rem;
+  border-bottom: 1px solid var(--bg);
+  color: var(--espresso);
+  font-weight: 300;
+  vertical-align: top;
+  line-height: 1.4;
+}
+.inf-table tr:last-child td { border-bottom: none; }
+.inf-table tr:hover td { background: var(--bg); }
+
+/* ── WEEK GRID ── */
+.week-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+.week-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+}
+.week-day { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--sand); margin-bottom: .5rem; }
+.week-person { font-size: 11px; font-weight: 500; margin-bottom: 3px; }
+.week-p-a { color: var(--info-tx); }
+.week-p-b { color: var(--ok-tx); }
+.week-task { font-size: 12px; font-weight: 300; color: var(--umber); line-height: 1.45; }
+
+/* ── SIMULATOR ── */
+.sim-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+.sim-row label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 300;
+  color: var(--taupe);
+}
+.sim-row label span.val { font-weight: 500; color: var(--espresso); }
+input[type=range] {
+  width: 100%;
+  height: 3px;
+  -webkit-appearance: none;
+  background: var(--border);
+  border-radius: 2px;
+  cursor: pointer;
+  outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--espresso);
+  cursor: pointer;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border-md);
+}
+.sim-total {
+  background: var(--espresso);
+  border-radius: var(--r);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+.sim-total .label { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(253,250,247,.35); font-weight: 500; }
+.sim-total .amount {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--gold-lt);
+  letter-spacing: -.03em;
+}
+.sim-breakdown { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem; margin-top: .75rem; }
+.sim-b-item {
+  background: var(--bg);
+  border-radius: var(--r);
+  padding: .875rem 1rem;
+  border: 1px solid var(--border);
+}
+.sim-b-item .v {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--espresso);
+  letter-spacing: -.02em;
+}
+.sim-b-item .l { font-size: 10px; font-weight: 400; color: var(--taupe); margin-top: 2px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  .header { padding: 2.5rem 1.25rem 2rem; }
+  .main { padding: 2rem 1rem 3rem; }
+  .card-grid-2, .card-grid-3, .card-grid-4 { grid-template-columns: 1fr 1fr; }
+  .week-grid { grid-template-columns: 1fr; }
+  .sim-breakdown { grid-template-columns: 1fr; }
+  .meta-item { padding-right: 1.5rem; margin-right: 1.5rem; }
+  .tracker-row { grid-template-columns: 1fr; }
+  .phase-number { width: 52px; font-size: 2rem; }
+}
+@media (max-width: 480px) {
+  .card-grid-2, .card-grid-3, .card-grid-4 { grid-template-columns: 1fr; }
+}
+
+/* ── PERSON PLAN ── */
+.person-plan {
+  margin-top: 2rem;
+}
+.person-plan-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+.person-card {
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.person-header {
+  padding: .9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.person-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Syne", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  color: #fff;
+}
+.person-header-text {}
+.person-name {
+  font-family: "Syne", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1;
+}
+.person-role {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-top: 3px;
+  opacity: .7;
+}
+.person-body {
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--surface);
+}
+.person-week {
+  margin-bottom: .875rem;
+}
+.person-week:last-child { margin-bottom: 0; }
+.person-week-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: .45rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--border);
+}
+.person-task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+.person-task {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  font-size: 12.5px;
+  font-weight: 300;
+  color: var(--espresso);
+  line-height: 1.5;
+}
+.person-task::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+.person-task strong { font-weight: 500; }
+.ivan .person-header { background: #1E2A3A; }
+.ivan .person-avatar { background: #2E4A6A; }
+.ivan .person-name { color: #A8C4E0; }
+.ivan .person-role { color: #A8C4E0; }
+.ivan .person-week-label { color: #5880A8; }
+.ivan .person-task::before { background: #5880A8; }
+.cintia .person-header { background: #2A1E2E; }
+.cintia .person-avatar { background: #4A2A5A; }
+.cintia .person-name { color: #D4A8E0; }
+.cintia .person-role { color: #D4A8E0; }
+.cintia .person-week-label { color: #8A5898; }
+.cintia .person-task::before { background: #8A5898; }
+.person-meta-row {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.person-meta-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: .45rem .75rem;
+  flex: 1;
+  min-width: 100px;
+}
+.person-meta-pill .pl { font-size: 9px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--sand); }
+.person-meta-pill .pv { font-family: "Syne", sans-serif; font-size: 13px; font-weight: 600; color: var(--espresso); letter-spacing: -.01em; }
+@media (max-width: 640px) {
+  .person-plan-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="brand-line">Almiê Perfumaria · Holambra, SP</div>
+    <h1>Plano estratégico de<br><em>geração de receita</em></h1>
+    <div class="header-sub">Abril → Junho 2026 · 3 meses · Casal fundador · Escalável</div>
+    <div class="header-meta">
+      <div class="meta-item">
+        <span class="meta-label">Estoque atual</span>
+        <span class="meta-val">2.536 frascos</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Break-even</span>
+        <span class="meta-val">300 / mês</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Ritmo atual</span>
+        <span class="meta-val">~100 / mês</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Meta mês 3</span>
+        <span class="meta-val">500 / mês</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Meta fim de ano</span>
+        <span class="meta-val">1.000 / mês</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('visao')">Visão geral</button>
+    <button class="nav-btn" onclick="show('mes1')">Mês 1 — Fundação</button>
+    <button class="nav-btn" onclick="show('mes2')">Mês 2 — Tração</button>
+    <button class="nav-btn" onclick="show('mes3')">Mês 3 — Escala</button>
+    <button class="nav-btn" onclick="show('canais')">Canais & mix</button>
+    <button class="nav-btn" onclick="show('influencia')">Influência</button>
+    <button class="nav-btn" onclick="show('semana')">Semana tipo</button>
+    <button class="nav-btn" onclick="show('simulador')">Simulador</button>
+    <button class="nav-btn" onclick="show('escala')">Escala futura</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ═══════════════════════════════════════ VISÃO GERAL -->
+<section class="section active" id="sec-visao">
+  <div class="section-title">Onde estamos.<br><em>Para onde vamos.</em></div>
+  <p class="section-intro">Com 2.536 frascos em estoque, 4 canais ativos e dois fundadores em tempo integral, a Almiê tem tudo para chegar ao break-even em 60 dias — se parar de dispersar energia e focar no que converte de verdade.</p>
+
+  <div class="sh">Diagnóstico dos dados reais</div>
+  <div class="card-grid-4" style="margin-bottom:1.5rem">
+    <div class="metric-card">
+      <div class="metric-val danger">~100</div>
+      <div class="metric-label">frascos/mês atual</div>
+      <div class="metric-sub">Estimado. 117 un. no site em ~3,5 meses desde dez/25</div>
+    </div>
+    <div class="metric-card" style="--bar-color: var(--gold)">
+      <div class="metric-val">300</div>
+      <div class="metric-label">break-even / mês</div>
+      <div class="metric-sub">Ponto mínimo de sustentabilidade financeira</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val success">500</div>
+      <div class="metric-label">meta mês 3</div>
+      <div class="metric-sub">Abril–Junho 2026. Meta do plano de 3 meses</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">1.000</div>
+      <div class="metric-label">meta dez/2026</div>
+      <div class="metric-sub">Fim de ano. Requer escala de equipe e canais</div>
+    </div>
+  </div>
+
+  <div class="sh">O que está travando o crescimento agora</div>
+  <div class="card-grid-2" style="margin-bottom:1.5rem">
+    <div>
+      <div class="alert-box alert-danger">
+        <div class="al-t">R$3.800/mês em influenciadores com ROI negativo</div>
+        <div class="al-b">Marcelo Duenhas (R$2.400) + Lidia Paina (R$1.400) geraram juntos 5 vendas rastreadas. Custo por venda: R$760 em produto de R$130. Esse dinheiro precisa ir para revendedores e produção.</div>
+      </div>
+      <div class="alert-box alert-danger">
+        <div class="al-t">Meta Ads em tráfego frio sem conversão</div>
+        <div class="al-b">Perfumaria artesanal precisa ser sentida antes de ser comprada. Anúncio frio não replica essa experiência. A agência estava usando o canal errado para o produto certo.</div>
+      </div>
+    </div>
+    <div>
+      <div class="alert-box alert-warning">
+        <div class="al-t">~10 influenciadores receberam produto e não postaram</div>
+        <div class="al-b">Produto enviado sem entrega acordada é prejuízo duplo: estoque perdido + oportunidade perdida. Sem brief com prazo, não há cobrança possível.</div>
+      </div>
+      <div class="alert-box alert-warning">
+        <div class="al-t">Site com ticket médio de 1,43 un./pedido</div>
+        <div class="al-b">82 pedidos, 117 perfumes. Sem cross-sell, sem kit, sem incentivo para comprar mais de um. Ir para 2 un./pedido = +40% de receita sem novo tráfego.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh">Pilares do plano de 3 meses</div>
+  <div class="card-grid-3">
+    <div class="card" style="border-top: 3px solid var(--gold)">
+      <div style="font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 400; margin-bottom: .5rem; color: var(--espresso)">Mês 1 — Fundação</div>
+      <div style="font-size: 12.5px; color: var(--umber); line-height: 1.6">Cortar sangramento de caixa. Ativar base existente. Organizar operação. Chegar ao break-even de 300 un./mês.</div>
+      <div style="margin-top: .75rem"><span class="badge badge-danger">Meta: 300/mês</span></div>
+    </div>
+    <div class="card" style="border-top: 3px solid var(--umber)">
+      <div style="font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 400; margin-bottom: .5rem; color: var(--espresso)">Mês 2 — Tração</div>
+      <div style="font-size: 12.5px; color: var(--umber); line-height: 1.6">Escalar revendedores. Converter site melhor. Lançar programa de indicação. Substituir influenciadores ruins.</div>
+      <div style="margin-top: .75rem"><span class="badge badge-neutral">Meta: 400/mês</span></div>
+    </div>
+    <div class="card" style="border-top: 3px solid var(--sage)">
+      <div style="font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 400; margin-bottom: .5rem; color: var(--espresso)">Mês 3 — Escala</div>
+      <div style="font-size: 12.5px; color: var(--umber); line-height: 1.6">Atacado com 8+ revendedores. B2B corporativo aberto. Influência de nicho rodando. Instagram como funil.</div>
+      <div style="margin-top: .75rem"><span class="badge badge-success">Meta: 500/mês</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ MÊS 1 -->
+<section class="section" id="sec-mes1">
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number">1</div>
+      <div class="phase-title-area">
+        <div class="phase-label">Abril 2026 · Semanas 1–4</div>
+        <div class="phase-name">Fundação — Parar de perder<br>antes de crescer</div>
+        <div class="phase-meta">
+          <div class="phase-meta-item"><span class="l">Meta de volume</span><span class="v">300 frascos / mês</span></div>
+          <div class="phase-meta-item"><span class="l">Meta de receita</span><span class="v">~R$ 39.000</span></div>
+          <div class="phase-meta-item"><span class="l">Foco</span><span class="v">Break-even + base ativa</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="sh">Semana 1 — Ações imediatas (custo zero)</div>
+      <ul class="action-list" style="margin-bottom:1.5rem">
+        <li class="action-item"><div class="action-dot dot-gold">!</div><div><strong>Encerrar contratos pagos de influenciadores com ROI negativo.</strong> Lidia Paina (R$1.400/mês · 1 venda) e Camila Cabral (R$400/mês · 0 vendas) devem ser encerrados imediatamente. Avaliar Marcelo Duenhas com rigor: 4 vendas em R$2.400 = R$600/venda. <em>Libera R$3.800/mês de caixa.</em></div></li>
+        <li class="action-item"><div class="action-dot dot-gold">!</div><div><strong>Cobrar os ~10 influenciadores que receberam produto e não postaram.</strong> Mensagem direta com prazo de 7 dias para postagem. Quem não entregar: acordo de devolução do produto ou postagem compensatória. <em>Resgata estoque perdido.</em></div></li>
+        <li class="action-item"><div class="action-dot dot-gold">!</div><div><strong>Mapear estoque completo por SKU.</strong> Quantidade exata de cada fragrância, calcular giro médio dos últimos 30 dias por produto, definir ponto de reposição. <em>Decisão essencial antes de qualquer ação comercial.</em></div></li>
+        <li class="action-item"><div class="action-dot dot-gold">!</div><div><strong>Reativar base de WhatsApp para recompra imediata.</strong> Separar contatos: compradores recentes · compradores inativos (+45 dias) · leads que nunca compraram. Enviar mensagem personalizada de reativação para os inativos. <em>Conversão mais barata disponível.</em></div></li>
+        <li class="action-item"><div class="action-dot dot-gold">!</div><div><strong>Check-in com todos os revendedores ativos.</strong> Ligar (não mensagem) para cada um: entender giro, o que vendeu, o que ficou parado, propor reposição. <em>Pode gerar pedido imediato.</em></div></li>
+      </ul>
+
+      <div class="sh">Semana 2–3 — Conversão do site</div>
+      <ul class="action-list" style="margin-bottom:1.5rem">
+        <li class="action-item"><div class="action-dot dot-umber">+</div><div><strong>Pedir depoimentos reais para 5 clientes satisfeitos</strong> — mensagem pessoal pelo WhatsApp. Publicar nas páginas de produto e no Instagram. <em>Prova social aumenta conversão de visitante em comprador.</em></div></li>
+        <li class="action-item"><div class="action-dot dot-umber">+</div><div><strong>Adicionar sugestão de produto complementar em cada página.</strong> "Comprado junto com frequência" ou "combina com". Ir de 1,43 para 2 un./pedido = +40% de receita sem tráfego novo.</div></li>
+        <li class="action-item"><div class="action-dot dot-umber">+</div><div><strong>Implementar "compre 2, ganhe frete grátis".</strong> Incentivo simples que aumenta ticket médio sem descontar o produto. Testar por 30 dias e medir.</div></li>
+        <li class="action-item"><div class="action-dot dot-umber">+</div><div><strong>Adicionar botão de WhatsApp visível em mobile em todas as páginas.</strong> Verificar que o processo de compra funciona sem atrito no celular — fazer uma compra teste completa.</div></li>
+        <li class="action-item"><div class="action-dot dot-umber">+</div><div><strong>Criar kits pré-montados (ex: Ébano + Novus · Dolce Mare + Dolce Libertá).</strong> Produto de presente natural para o ICP que compra para si e para presentear. Ticket maior, sem custo de produção adicional.</div></li>
+      </ul>
+
+      <div class="sh">Semana 3–4 — Primeiros revendedores novos</div>
+      <ul class="action-list" style="margin-bottom:1.5rem">
+        <li class="action-item"><div class="action-dot dot-sage">→</div><div><strong>Mapear 10 pontos de venda potenciais em Campinas e região.</strong> Spas, clínicas estéticas, salões premium, boutiques de moda. Pesquisa de Instagram + Google Maps (15 min por ponto).</div></li>
+        <li class="action-item"><div class="action-dot dot-sage">→</div><div><strong>Agendar e realizar 2 visitas presenciais</strong> com kit de apresentação e amostras. Usar o roteiro de abordagem comercial. Meta conservadora: fechar 1 novo revendedor até o final do mês.</div></li>
+        <li class="action-item"><div class="action-dot dot-sage">→</div><div><strong>Criar fluxo de pós-compra WhatsApp.</strong> Confirmação → dica de uso (dia 3) → pedido de feedback (dia 10) → convite de indicação (dia 30). Automatizável manualmente no início.</div></li>
+      </ul>
+
+      <div class="alert-box alert-success">
+        <div class="al-t">Resultado esperado ao final do mês 1</div>
+        <div class="al-b">R$3.800/mês em contratos ruins encerrados · Reativação de 30–50 clientes inativos · Ticket médio do site subindo de 1,43 para 1,8+ un./pedido · 1 novo revendedor ativo · Estoque mapeado com visibilidade total · Chegar ou se aproximar de 300 frascos/mês (break-even).</div>
+      </div>
+
+    </div>
+  </div>
+
+      <!-- PLANO INDIVIDUAL MÊS 1 -->
+      <div class="person-plan">
+        <div class="sh">Plano individual — quem faz o quê este mês</div>
+        <div class="person-plan-grid">
+
+          <!-- IVAN -->
+          <div class="person-card ivan">
+            <div class="person-header">
+              <div class="person-avatar">IV</div>
+              <div class="person-header-text">
+                <div class="person-name">Ivan</div>
+                <div class="person-role">Comercial &amp; Relacionamento</div>
+              </div>
+            </div>
+            <div class="person-body">
+              <div class="person-week">
+                <div class="person-week-label">Semana 1</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Encerrar contratos</strong> de Lidia Paina e Camila Cabral por e-mail ou WhatsApp — comunicar encerramento com educação e clareza.</li>
+                  <li class="person-task"><strong>Cobrar os ~10 influenciadores</strong> inadimplentes: mensagem personalizada para cada um com prazo de 7 dias para postar ou devolver o produto.</li>
+                  <li class="person-task"><strong>Ligar para todos os revendedores ativos</strong> — entender giro, propor reposição. Anotar o que está vendendo e o que está parado.</li>
+                </ul>
+              </div>
+              <div class="person-week">
+                <div class="person-week-label">Semana 2</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Enviar mensagem de reativação</strong> para toda a base de WhatsApp inativa (+45 dias sem compra) — texto personalizado, não genérico.</li>
+                  <li class="person-task"><strong>Pesquisar 10 pontos de venda</strong> potenciais em Campinas e região: Instagram + Google Maps, 15 min por ponto. Selecionar os 3 melhores.</li>
+                  <li class="person-task"><strong>Pedir depoimentos</strong> para 5 clientes satisfeitos via WhatsApp — mensagem pessoal e direta.</li>
+                </ul>
+              </div>
+              <div class="person-week">
+                <div class="person-week-label">Semana 3–4</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Realizar 2 visitas presenciais</strong> a revendedores potenciais com kit de amostras — meta: fechar 1 novo revendedor.</li>
+                  <li class="person-task"><strong>Criar fluxo de pós-compra</strong> no WhatsApp: rascunhar as 4 mensagens da sequência (confirmação, dica, feedback, indicação).</li>
+                  <li class="person-task"><strong>Avaliar Marcelo Duenhas</strong> com dados: 4 vendas em R$2.400 = R$600/venda. Apresentar o dilema para a Cintia e decidir juntos.</li>
+                </ul>
+              </div>
+              <div class="person-meta-row">
+                <div class="person-meta-pill"><span class="pl">Visitas</span><span class="pv">2 este mês</span></div>
+                <div class="person-meta-pill"><span class="pl">Revendedor alvo</span><span class="pv">+1 fechado</span></div>
+                <div class="person-meta-pill"><span class="pl">WZ reativados</span><span class="pv">30–50 contatos</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CINTIA -->
+          <div class="person-card cintia">
+            <div class="person-header">
+              <div class="person-avatar">CI</div>
+              <div class="person-header-text">
+                <div class="person-name">Cintia</div>
+                <div class="person-role">Produto, Conteúdo &amp; Operação</div>
+              </div>
+            </div>
+            <div class="person-body">
+              <div class="person-week">
+                <div class="person-week-label">Semana 1</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Mapear estoque completo por SKU</strong> — quantidade exata de cada fragrância, registrar numa planilha simples. Definir ponto de reposição de cada um.</li>
+                  <li class="person-task"><strong>Fazer uma compra teste completa no site</strong> pelo celular — identificar qualquer atrito no processo de checkout mobile.</li>
+                  <li class="person-task"><strong>Listar os 5 kits pré-montados</strong> mais lógicos (ex: Ébano + Novus, Dolce Mare + Dolce Libertá) e calcular o preço de cada kit.</li>
+                </ul>
+              </div>
+              <div class="person-week">
+                <div class="person-week-label">Semana 2</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Publicar depoimentos</strong> coletados pelo Ivan nas páginas de produto do site — 1 por fragrância mínimo.</li>
+                  <li class="person-task"><strong>Adicionar cross-sell</strong> ("combina com este") em pelo menos 3 páginas de produto com maior tráfego.</li>
+                  <li class="person-task"><strong>Configurar "compre 2, frete grátis"</strong> no site e testar se a regra está funcionando corretamente.</li>
+                </ul>
+              </div>
+              <div class="person-week">
+                <div class="person-week-label">Semana 3–4</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Adicionar os kits pré-montados</strong> como produtos na loja online — fotos simples e descrição curta focada em presente.</li>
+                  <li class="person-task"><strong>Criar e publicar 2 posts</strong> de Instagram + stories diários: 1 de bastidor da produção, 1 de depoimento de cliente real.</li>
+                  <li class="person-task"><strong>Adicionar botão de WhatsApp</strong> visível em todas as páginas do site — verificar funcionamento em iOS e Android.</li>
+                </ul>
+              </div>
+              <div class="person-meta-row">
+                <div class="person-meta-pill"><span class="pl">SKUs mapeados</span><span class="pv">10 / 10</span></div>
+                <div class="person-meta-pill"><span class="pl">Kits criados</span><span class="pv">3–5 no site</span></div>
+                <div class="person-meta-pill"><span class="pl">Posts Instagram</span><span class="pv">8 este mês</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════ MÊS 2 -->
+<section class="section" id="sec-mes2">
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number">2</div>
+      <div class="phase-title-area">
+        <div class="phase-label">Maio 2026 · Semanas 5–8</div>
+        <div class="phase-name">Tração — Escalar o que<br>já está funcionando</div>
+        <div class="phase-meta">
+          <div class="phase-meta-item"><span class="l">Meta de volume</span><span class="v">400 frascos / mês</span></div>
+          <div class="phase-meta-item"><span class="l">Meta de receita</span><span class="v">~R$ 52.000</span></div>
+          <div class="phase-meta-item"><span class="l">Foco</span><span class="v">Revendedores + indicação + influência certa</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="sh">Canal atacado — escala seletiva</div>
+      <ul class="action-list" style="margin-bottom:1.5rem">
+        <li class="action-item"><div class="action-dot dot-gold">→</div><div><strong>Chegar a 5–6 revendedores ativos com pedido recorrente.</strong> Usar indicações dos revendedores atuais como porta de entrada — chegam com credibilidade. Meta: 2 visitas de prospecção por semana, fechar 1 por semana.</div></li>
+        <li class="action-item"><div class="action-dot dot-gold">→</div><div><strong>Implementar check-in mensal fixo com todos os revendedores.</strong> Mensagem no dia 1 de cada mês: estado do estoque deles, o que girou, o que ficou, proposta de reposição. Revendedor bem acompanhado pede mais e mais rápido.</div></li>
+        <li class="action-item"><div class="action-dot dot-gold">→</div><div><strong>Enviar "cartão de argumento de venda" digital para cada revendedor.</strong> Os 3 fatos de fixação + origem de Holambra + perfil do cliente ideal. A equipe do revendedor precisa saber vender o produto sem a presença dos fundadores.</div></li>
+        <li class="action-item"><div class="action-dot dot-gold">→</div><div><strong>Ativar pedido de indicação entre revendedores.</strong> "Tem algum outro estabelecimento que você frequenta que combinaria com a Almiê?" Uma indicação de revendedor para revendedor tem conversão muito acima da prospecção fria.</div></li>
+      </ul>
+
+      <div class="sh">Nova estratégia de influência — nicho com brief rigoroso</div>
+      <ul class="action-list" style="margin-bottom:1.5rem">
+        <li class="action-item"><div class="action-dot dot-umber">✦</div><div><strong>Selecionar 3 influenciadores de nicho de perfumaria para novas parcerias em permuta.</strong> Perfil: audience de 30–55 anos, nicho de perfumaria ou lifestyle premium adulto, mínimo 60% de audiência brasileira. Domini (TheFragranceTalks) é o modelo — 6 vendas em permuta.</div></li>
+        <li class="action-item"><div class="action-dot dot-umber">✦</div><div><strong>Exigir brief assinado antes de enviar qualquer produto.</strong> Contrato mínimo: prazo de postagem (máx. 21 dias após recebimento), formato (1 Reel ou vídeo + 1 story de 15s), cupom de rastreio obrigatório, 1 repost para stories da Almiê. Sem assinatura, sem produto.</div></li>
+        <li class="action-item"><div class="action-dot dot-umber">✦</div><div><strong>Pausar Meta Ads para tráfego frio definitivamente.</strong> Redirecionar qualquer verba de Meta para remarketing apenas: audiência de visitantes do site nos últimos 30 dias. Custo muito menor, conversão muito maior — esses já conhecem o produto.</div></li>
+        <li class="action-item"><div class="action-dot dot-umber">✦</div><div><strong>Ativar UGC estruturado.</strong> Pedir para clientes satisfeitos postarem foto/vídeo usando a Almiê em troca de desconto na próxima compra. Criar hashtag oficial e repostar tudo. Conteúdo autêntico converte melhor que conteúdo pago para esse ICP.</div></li>
+      </ul>
+
+      <div class="sh">Programa de indicação — canal de aquisição zero custo</div>
+      <ul class="action-list" style="margin-bottom:1.5rem">
+        <li class="action-item"><div class="action-dot dot-sage">★</div><div><strong>Lançar programa formal de indicação.</strong> Mecânica simples: "indica um amigo e ambos ganham 10% de desconto na próxima compra." Rastrear via cupom personalizado por cliente. Comunicar via WhatsApp para toda a base.</div></li>
+        <li class="action-item"><div class="action-dot dot-sage">★</div><div><strong>Criar lista de transmissão WhatsApp segmentada.</strong> Grupo 1: compradores recentes (últimos 30 dias). Grupo 2: clientes inativos. Grupo 3: leads que nunca compraram. Mensagens diferentes para cada grupo — personalização aumenta abertura e conversão.</div></li>
+        <li class="action-item"><div class="action-dot dot-sage">★</div><div><strong>Ativar status do WhatsApp como vitrine diária.</strong> Uma foto de produto, bastidor de produção ou depoimento de cliente por dia. Alcança toda a lista de contatos sem custo, gera impulso de compra constante.</div></li>
+      </ul>
+
+      <div class="alert-box alert-success">
+        <div class="al-t">Resultado esperado ao final do mês 2</div>
+        <div class="al-b">5–6 revendedores ativos gerando ~150 un./mês · Influência de nicho rodando com brief · Programa de indicação ativo com rastreio · Site convertendo 2+ un./pedido · Meta: 400 frascos/mês. Receita estimada ~R$52.000.</div>
+      </div>
+
+    </div>
+  </div>
+
+      <!-- PLANO INDIVIDUAL MÊS 2 -->
+      <div class="person-plan">
+        <div class="sh">Plano individual — quem faz o quê este mês</div>
+        <div class="person-plan-grid">
+
+          <!-- IVAN -->
+          <div class="person-card ivan">
+            <div class="person-header">
+              <div class="person-avatar">IV</div>
+              <div class="person-header-text">
+                <div class="person-name">Ivan</div>
+                <div class="person-role">Comercial &amp; Relacionamento</div>
+              </div>
+            </div>
+            <div class="person-body">
+              <div class="person-week">
+                <div class="person-week-label">Semana 5–6</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>2 visitas de prospecção por semana</strong> — usar indicações dos revendedores já ativos como porta de entrada. Meta: fechar 2 novos revendedores nessas duas semanas.</li>
+                  <li class="person-task"><strong>Enviar check-in mensal</strong> para todos os revendedores no dia 1 do mês — WhatsApp ou ligação: "o que girou? precisa repor?"</li>
+                  <li class="person-task"><strong>Selecionar 3 influenciadores de nicho</strong> para novas parcerias em permuta — pesquisar perfis de perfumaria adulta com audiência 30–55 anos.</li>
+                </ul>
+              </div>
+              <div class="person-week">
+                <div class="person-week-label">Semana 7–8</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Enviar brief para os 3 influenciadores selecionados</strong> — exigir assinatura antes de enviar qualquer produto. Registrar prazo de entrega de cada um.</li>
+                  <li class="person-task"><strong>Lançar programa de indicação</strong> via WhatsApp para toda a base — comunicar a mecânica ("indica um amigo, ambos ganham 10%") com texto simples e direto.</li>
+                  <li class="person-task"><strong>Enviar "cartão de argumento de venda"</strong> digital para cada revendedor ativo — os 3 fatos de fixação + Holambra + perfil do cliente ideal.</li>
+                </ul>
+              </div>
+              <div class="person-week">
+                <div class="person-week-label">Ao longo do mês</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Continuar cadência de prospecção</strong> — 2 visitas por semana. Registrar cada visita: nome do estabelecimento, resultado, próximo passo.</li>
+                  <li class="person-task"><strong>Acionar pedido de indicação</strong> entre os revendedores atuais: "tem algum outro lugar que você frequenta que combinaria com a Almiê?"</li>
+                </ul>
+              </div>
+              <div class="person-meta-row">
+                <div class="person-meta-pill"><span class="pl">Visitas</span><span class="pv">8 este mês</span></div>
+                <div class="person-meta-pill"><span class="pl">Revendedores alvo</span><span class="pv">5–6 ativos</span></div>
+                <div class="person-meta-pill"><span class="pl">Influenciadores</span><span class="pv">3 briefados</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CINTIA -->
+          <div class="person-card cintia">
+            <div class="person-header">
+              <div class="person-avatar">CI</div>
+              <div class="person-header-text">
+                <div class="person-name">Cintia</div>
+                <div class="person-role">Produto, Conteúdo &amp; Operação</div>
+              </div>
+            </div>
+            <div class="person-body">
+              <div class="person-week">
+                <div class="person-week-label">Semana 5–6</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Configurar Meta Ads de remarketing</strong> — criar público personalizado de visitantes do site nos últimos 30 dias. Desativar definitivamente os conjuntos de anúncios de tráfego frio.</li>
+                  <li class="person-task"><strong>Criar a lista de transmissão segmentada</strong> no WhatsApp — separar: compradores recentes, inativos e leads. Rascunhar mensagens específicas para cada grupo.</li>
+                  <li class="person-task"><strong>Publicar 2 posts + stories diários</strong> no Instagram — alternar: produto, bastidor, depoimento de cliente, história de Holambra.</li>
+                </ul>
+              </div>
+              <div class="person-week">
+                <div class="person-week-label">Semana 7–8</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Ativar UGC estruturado</strong> — enviar mensagem para 10 clientes satisfeitos pedindo foto ou vídeo usando a Almiê. Oferecer 10% de desconto na próxima compra como agradecimento.</li>
+                  <li class="person-task"><strong>Repostar todo o UGC recebido</strong> nos stories da Almiê — criar highlight "Quem usa" no Instagram.</li>
+                  <li class="person-task"><strong>Postar um status do WhatsApp por dia</strong> — foto de produto, bastidor ou depoimento. Criar banco de imagens para a semana toda de uma vez (domingo).</li>
+                </ul>
+              </div>
+              <div class="person-week">
+                <div class="person-week-label">Ao longo do mês</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Embalagem e envio no prazo</strong> — com volume crescendo, organizar dias fixos de despacho (ex: seg, qua, sex) para não fragmentar a produção.</li>
+                  <li class="person-task"><strong>Monitorar estoque semanalmente</strong> e alertar Ivan se algum SKU estiver abaixo do buffer mínimo antes de novas visitas a revendedores.</li>
+                </ul>
+              </div>
+              <div class="person-meta-row">
+                <div class="person-meta-pill"><span class="pl">Meta Ads</span><span class="pv">Só remarketing</span></div>
+                <div class="person-meta-pill"><span class="pl">UGC coletado</span><span class="pv">5–10 clientes</span></div>
+                <div class="person-meta-pill"><span class="pl">Posts Instagram</span><span class="pv">8 este mês</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════ MÊS 3 -->
+<section class="section" id="sec-mes3">
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number">3</div>
+      <div class="phase-title-area">
+        <div class="phase-label">Junho 2026 · Semanas 9–12</div>
+        <div class="phase-name">Escala — Todos os canais<br>em velocidade de cruzeiro</div>
+        <div class="phase-meta">
+          <div class="phase-meta-item"><span class="l">Meta de volume</span><span class="v">500 frascos / mês</span></div>
+          <div class="phase-meta-item"><span class="l">Meta de receita</span><span class="v">~R$ 65.000</span></div>
+          <div class="phase-meta-item"><span class="l">Foco</span><span class="v">B2B + clube + segunda produção</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="sh">Atacado consolidado — 8 a 10 revendedores</div>
+      <ul class="action-list" style="margin-bottom:1.5rem">
+        <li class="action-item"><div class="action-dot dot-gold">→</div><div><strong>Chegar a 8–10 revendedores ativos com pedido mensal estável.</strong> Com a cadência de 2 visitas/semana do mês anterior, chegar neste número é viável. Cada revendedor fazendo 25–35 un./mês = 200–350 un./mês só neste canal.</div></li>
+        <li class="action-item"><div class="action-dot dot-gold">→</div><div><strong>Criar expositor personalizado Almiê para os pontos de venda.</strong> Simples, em madeira clara ou acrílico neutro — alinhado à estética da marca. Ponto de venda bem apresentado vende 2–3× mais que produto numa prateleira genérica.</div></li>
+        <li class="action-item"><div class="action-dot dot-gold">→</div><div><strong>Mapear os revendedores por desempenho.</strong> Quem está girando mais? Quem está parado? Visitar pessoalmente os que estão parados para entender o porquê e ajustar o mix ou a exposição.</div></li>
+      </ul>
+
+      <div class="sh">Abertura do canal B2B corporativo — Natal começa agora</div>
+      <ul class="action-list" style="margin-bottom:1.5rem">
+        <li class="action-item"><div class="action-dot dot-umber">✦</div><div><strong>Iniciar prospecção B2B corporativa em junho.</strong> O Natal pode parecer distante, mas as decisões de brinde corporativo acontecem em agosto e setembro. Quem prospecta em junho chega na hora certa. Meta: 5 empresas abordadas até o final do mês 3.</div></li>
+        <li class="action-item"><div class="action-dot dot-umber">✦</div><div><strong>Desenvolver proposta comercial B2B.</strong> Pedido mínimo de 20 unidades · tabela de desconto por volume · opção de embalagem personalizada com logotipo da empresa cliente · prazo de entrega garantido. Argumento central: "perfume premium brasileiro de Holambra — brinde com história."</div></li>
+        <li class="action-item"><div class="action-dot dot-umber">✦</div><div><strong>Prospectar via indicações pessoais e LinkedIn.</strong> O casal fundador já tem rede pessoal e profissional. Uma mensagem direta para ex-colegas em empresas médias é o ponto de partida mais eficiente — custo zero, credibilidade alta.</div></li>
+      </ul>
+
+      <div class="sh">Clube de assinatura — lista de espera antes do lançamento</div>
+      <ul class="action-list" style="margin-bottom:1.5rem">
+        <li class="action-item"><div class="action-dot dot-sage">★</div><div><strong>Criar lista de espera para o Clube Almiê em junho.</strong> Não lançar ainda — construir a base primeiro. Formulário simples no site + comunicação via WhatsApp e Instagram. "O clube está chegando — seja o primeiro a entrar." Urgência sem pressionar.</div></li>
+        <li class="action-item"><div class="action-dot dot-sage">★</div><div><strong>Definir o formato do clube para lançamento no mês 5 ou 6.</strong> Entrega bimestral (não mensal — EDP dura mais). Ticket R$149–199 por entrega. Incluir carta de curadoria com história da fragrância. Captar via WhatsApp e revendedores, não só digital.</div></li>
+        <li class="action-item"><div class="action-dot dot-sage">★</div><div><strong>Meta: 30 pessoas na lista de espera até o final do mês 3.</strong> Com 30 assinantes confirmados no lançamento, o clube já gera ~R$5.000 por bimestre de receita previsível.</div></li>
+      </ul>
+
+      <div class="sh">Alerta estratégico: planejar a segunda produção</div>
+      <ul class="action-list" style="margin-bottom:1.5rem">
+        <li class="action-item"><div class="action-dot dot-gold">!</div><div><strong>Com 500 frascos/mês e 2.536 em estoque, o estoque acaba em ~5 meses.</strong> A segunda produção precisa ser planejada agora, em junho, para estar pronta em setembro. Decidir quais SKUs priorizar com base no giro real dos últimos 3 meses.</div></li>
+        <li class="action-item"><div class="action-dot dot-gold">!</div><div><strong>Manter buffer mínimo de 60 dias de estoque por SKU.</strong> Nunca vender abaixo do buffer. Ruptura de produto em revendedor ativo destrói o hábito do cliente final e prejudica o relacionamento comercial.</div></li>
+      </ul>
+
+      <div class="alert-box alert-success">
+        <div class="al-t">Resultado esperado ao final do mês 3</div>
+        <div class="al-b">8–10 revendedores ativos · ~200–280 un./mês via atacado · B2B corporativo iniciado com 5 empresas abordadas · Lista de espera do clube com 30 pessoas · Site gerando 180–200 un./mês · Venda direta ~60–70 un./mês · Total: 500 frascos/mês · Receita ~R$65.000/mês.</div>
+      </div>
+
+    </div>
+  </div>
+
+      <!-- PLANO INDIVIDUAL MÊS 3 -->
+      <div class="person-plan">
+        <div class="sh">Plano individual — quem faz o quê este mês</div>
+        <div class="person-plan-grid">
+
+          <!-- IVAN -->
+          <div class="person-card ivan">
+            <div class="person-header">
+              <div class="person-avatar">IV</div>
+              <div class="person-header-text">
+                <div class="person-name">Ivan</div>
+                <div class="person-role">Comercial &amp; Relacionamento</div>
+              </div>
+            </div>
+            <div class="person-body">
+              <div class="person-week">
+                <div class="person-week-label">Semana 9–10</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Continuar prospecção de revendedores</strong> — meta de chegar a 8–10 ativos. Priorizar pontos com maior ticket médio de cliente: spas, clínicas estéticas, hotéis boutique.</li>
+                  <li class="person-task"><strong>Visitar presencialmente os revendedores com giro baixo</strong> — entender por que não está vendendo e ajustar o mix ou a exposição do produto.</li>
+                  <li class="person-task"><strong>Iniciar lista de empresas para B2B corporativo de Natal</strong> — levantar 10 contatos da rede pessoal em empresas médias. Priorizar RH e marketing.</li>
+                </ul>
+              </div>
+              <div class="person-week">
+                <div class="person-week-label">Semana 11–12</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Abordar as 5 primeiras empresas da lista B2B</strong> — mensagem direta via LinkedIn ou WhatsApp pessoal, com proposta simplificada de brinde corporativo.</li>
+                  <li class="person-task"><strong>Criar lista de espera do Clube Almiê</strong> — comunicar pelo WhatsApp e Instagram: "o clube está chegando, seja o primeiro a entrar." Coletar pelo menos 30 inscrições.</li>
+                  <li class="person-task"><strong>Consolidar análise dos revendedores</strong> — ranking por volume vendido. Identificar os 3 mais ativos para dar suporte diferenciado.</li>
+                </ul>
+              </div>
+              <div class="person-week">
+                <div class="person-week-label">Ao longo do mês</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Check-in semanal com revendedores ativos</strong> — monitorar se o giro está caminhando para a meta. Nenhum revendedor deve ficar 2 semanas sem contato.</li>
+                  <li class="person-task"><strong>Apresentar proposta comercial B2B formal</strong> para as empresas que demonstrarem interesse — usar o documento de proposta já preparado.</li>
+                </ul>
+              </div>
+              <div class="person-meta-row">
+                <div class="person-meta-pill"><span class="pl">Revendedores</span><span class="pv">8–10 ativos</span></div>
+                <div class="person-meta-pill"><span class="pl">B2B abordados</span><span class="pv">5 empresas</span></div>
+                <div class="person-meta-pill"><span class="pl">Lista clube</span><span class="pv">30 inscritos</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CINTIA -->
+          <div class="person-card cintia">
+            <div class="person-header">
+              <div class="person-avatar">CI</div>
+              <div class="person-header-text">
+                <div class="person-name">Cintia</div>
+                <div class="person-role">Produto, Conteúdo &amp; Operação</div>
+              </div>
+            </div>
+            <div class="person-body">
+              <div class="person-week">
+                <div class="person-week-label">Semana 9–10</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Desenvolver o expositor personalizado Almiê</strong> — pesquisar fornecedores de display em madeira clara ou acrílico. Orçar produção de 5 unidades para os revendedores mais ativos.</li>
+                  <li class="person-task"><strong>Calcular projeção de estoque</strong> — com ritmo de 500 frascos/mês, qual é a data prevista de ruptura por SKU? Apresentar os dados ao Ivan para decisão conjunta sobre a segunda produção.</li>
+                  <li class="person-task"><strong>Criar formulário de lista de espera do Clube</strong> no site — simples, com nome, WhatsApp e fragrância favorita.</li>
+                </ul>
+              </div>
+              <div class="person-week">
+                <div class="person-week-label">Semana 11–12</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Definir o formato do Clube Almiê</strong> — bimestral, ticket R$149–199, carta de curadoria incluída. Rascunhar o texto da carta de apresentação do clube para o Instagram e WhatsApp.</li>
+                  <li class="person-task"><strong>Iniciar planejamento da segunda produção</strong> — listar os SKUs com maior giro nos últimos 3 meses. Contatar fornecedores de insumos para prazo e cotação.</li>
+                  <li class="person-task"><strong>Criar conteúdo de bastidor da criação</strong> do próximo lote — registrar o processo em vídeo curto para o Instagram Reels e TikTok. Autenticidade vende.</li>
+                </ul>
+              </div>
+              <div class="person-week">
+                <div class="person-week-label">Ao longo do mês</div>
+                <ul class="person-task-list">
+                  <li class="person-task"><strong>Manter cadência de 2 posts + stories diários</strong> — focar em conteúdo que apresente a história de Holambra e os bastidores da marca para aquecer o público para o clube.</li>
+                  <li class="person-task"><strong>Organizar logística de despacho</strong> — com 8–10 revendedores e volume crescendo, definir dias fixos de separação e envio para não comprometer a produção.</li>
+                </ul>
+              </div>
+              <div class="person-meta-row">
+                <div class="person-meta-pill"><span class="pl">Expositor</span><span class="pv">Orçado e pedido</span></div>
+                <div class="person-meta-pill"><span class="pl">2ª produção</span><span class="pv">Planejada</span></div>
+                <div class="person-meta-pill"><span class="pl">Clube</span><span class="pv">Formato definido</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════ CANAIS -->
+<section class="section" id="sec-canais">
+  <div class="section-title">Mix de canais<br><em>e onde cada um deve chegar</em></div>
+  <p class="section-intro">A distribuição atual (60% site · 20% atacado · 20% direto) precisa rebalancear. Atacado é o canal mais previsível e escalável para dois fundadores — deve crescer de 20% para 35% do mix.</p>
+
+  <div class="sh">Metas de volume por canal ao longo dos 3 meses</div>
+  <div class="card" style="margin-bottom:1.5rem; padding: 0; overflow: hidden;">
+    <div style="display: grid; grid-template-columns: 140px repeat(4,1fr);">
+      <div class="tracker-head">Canal</div>
+      <div class="tracker-head">Atual</div>
+      <div class="tracker-head">Mês 1</div>
+      <div class="tracker-head">Mês 2</div>
+      <div class="tracker-head">Mês 3</div>
+    </div>
+    <div class="tracker">
+      <div class="tracker-row">
+        <div class="tracker-cell label">Site (e-commerce)</div>
+        <div class="tracker-cell">~39/mês<br><span style="font-size:11px;color:var(--taupe)">60% do mix</span></div>
+        <div class="tracker-cell">80–100/mês<br><span style="font-size:11px;color:var(--taupe)">Reviews + cross-sell + frete grátis 2un.</span></div>
+        <div class="tracker-cell">130–160/mês<br><span style="font-size:11px;color:var(--taupe)">Influência de nicho + remarketing Meta</span></div>
+        <div class="tracker-cell">180–200/mês<br><span style="font-size:11px;color:var(--taupe)">Tráfego orgânico + clube de espera</span></div>
+      </div>
+      <div class="tracker-row">
+        <div class="tracker-cell label">Atacado (revendedores)</div>
+        <div class="tracker-cell">~20/mês<br><span style="font-size:11px;color:var(--taupe)">20% do mix</span></div>
+        <div class="tracker-cell">50–70/mês<br><span style="font-size:11px;color:var(--taupe)">Reativar atuais + 1 novo revendedor</span></div>
+        <div class="tracker-cell">120–150/mês<br><span style="font-size:11px;color:var(--taupe)">5–6 revendedores ativos + check-in mensal</span></div>
+        <div class="tracker-cell">200–280/mês<br><span style="font-size:11px;color:var(--taupe)">8–10 revendedores + expositor personalizado</span></div>
+      </div>
+      <div class="tracker-row">
+        <div class="tracker-cell label">Venda direta (WZ + eventos)</div>
+        <div class="tracker-cell">~20/mês<br><span style="font-size:11px;color:var(--taupe)">20% do mix</span></div>
+        <div class="tracker-cell">30–40/mês<br><span style="font-size:11px;color:var(--taupe)">Reativação de inativos + fluxo pós-compra</span></div>
+        <div class="tracker-cell">45–60/mês<br><span style="font-size:11px;color:var(--taupe)">Programa de indicação ativo</span></div>
+        <div class="tracker-cell">60–70/mês<br><span style="font-size:11px;color:var(--taupe)">Lista WZ segmentada + 1 feira local</span></div>
+      </div>
+      <div class="tracker-row" style="background:var(--parchment)">
+        <div class="tracker-cell label" style="font-weight:600;color:var(--espresso)">Total estimado</div>
+        <div class="tracker-cell" style="font-weight:600">~100/mês</div>
+        <div class="tracker-cell" style="font-weight:600">260–310/mês</div>
+        <div class="tracker-cell" style="font-weight:600">370–420/mês</div>
+        <div class="tracker-cell" style="font-weight:600">500–560/mês</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh">Por que o atacado é a alavanca mais rápida</div>
+  <div class="card-grid-2">
+    <div>
+      <div class="alert-box alert-success" style="margin-bottom:0">
+        <div class="al-t">Um revendedor ativo vale 25–35 vendas/mês</div>
+        <div class="al-b">Equivale a 15–20 pedidos avulsos no site. Um único relacionamento comercial bem cultivado gera o mesmo volume que semanas de esforço de marketing digital. E é recorrente todo mês.</div>
+      </div>
+    </div>
+    <div>
+      <div class="alert-box alert-neutral" style="margin-bottom:0">
+        <div class="al-t">Revendedor não compete com o site</div>
+        <div class="al-b">O cliente do spa ou salão descobre a Almiê fisicamente, sente o produto, e pode buscar o site depois. O atacado alimenta o topo do funil digital, não compete com ele.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ INFLUÊNCIA -->
+<section class="section" id="sec-influencia">
+  <div class="section-title">Estratégia de influência<br><em>reconstruída do zero</em></div>
+  <p class="section-intro">De 25 influenciadores com 11 vendas rastreadas para 5–6 parceiros de nicho com brief rigoroso e ROI mensurável. Menos influenciadores, mais critério, resultado real.</p>
+
+  <div class="sh">O que funcionou e o que não funcionou</div>
+  <div class="card" style="padding:0;overflow:hidden;margin-bottom:1.5rem">
+    <table class="inf-table">
+      <thead>
+        <tr>
+          <th>Influenciador</th>
+          <th>Modelo</th>
+          <th>Custo</th>
+          <th>Views</th>
+          <th>Vendas</th>
+          <th>Decisão</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Domini (TheFragranceTalks)</strong><div style="font-size:11px;color:var(--taupe)">Nicho perfumaria</div></td>
+          <td><span class="badge badge-success">Permuta</span></td>
+          <td>Produto</td>
+          <td>2.086</td>
+          <td style="color:#3A6B44;font-weight:500">6</td>
+          <td><span class="badge badge-success">Replicar</span></td>
+        </tr>
+        <tr>
+          <td><strong>Marcelo Duenhas</strong></td>
+          <td><span class="badge badge-danger">Pago</span></td>
+          <td>R$2.400/mês</td>
+          <td>36.000+</td>
+          <td style="color:#8B6A2A;font-weight:500">4</td>
+          <td><span class="badge badge-danger">Renegociar ou encerrar</span></td>
+        </tr>
+        <tr>
+          <td><strong>Lidia Paina</strong></td>
+          <td><span class="badge badge-danger">Pago</span></td>
+          <td>R$1.400/mês</td>
+          <td>9.683</td>
+          <td style="color:#8B3020;font-weight:500">1</td>
+          <td><span class="badge badge-danger">Encerrar</span></td>
+        </tr>
+        <tr>
+          <td><strong>Camila Cabral</strong></td>
+          <td><span class="badge badge-danger">Pago</span></td>
+          <td>R$400/mês</td>
+          <td>15.771</td>
+          <td style="color:#8B3020;font-weight:500">0</td>
+          <td><span class="badge badge-danger">Encerrar</span></td>
+        </tr>
+        <tr>
+          <td><strong>Rafael Gnomo (cheirosemregra)</strong><div style="font-size:11px;color:var(--taupe)">Nicho perfumaria</div></td>
+          <td><span class="badge badge-neutral">Free</span></td>
+          <td>Produto</td>
+          <td>804</td>
+          <td>—</td>
+          <td><span class="badge badge-info">Acompanhar + brief</span></td>
+        </tr>
+        <tr>
+          <td><strong>João Miguel (ohomemdemilcheiros)</strong><div style="font-size:11px;color:var(--taupe)">Nicho perfumaria</div></td>
+          <td><span class="badge badge-neutral">Permuta</span></td>
+          <td>Produto</td>
+          <td>1.600</td>
+          <td>—</td>
+          <td><span class="badge badge-info">2º post pendente</span></td>
+        </tr>
+        <tr>
+          <td><strong>~10 outros</strong></td>
+          <td><span class="badge badge-neutral">Permuta</span></td>
+          <td>Produto</td>
+          <td>Não registrado</td>
+          <td>0</td>
+          <td><span class="badge badge-danger">Cobrar entrega · 7 dias</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh">Critérios para novas parcerias — não negocie isso</div>
+  <div class="card-grid-2" style="margin-bottom:1.5rem">
+    <div class="card">
+      <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin-bottom:.75rem">Perfil obrigatório</div>
+      <ul class="action-list">
+        <li class="action-item"><div class="action-dot dot-umber" style="width:14px;height:14px;font-size:8px">✓</div><div style="font-size:12.5px">Audiência 30–55 anos confirmada nos insights da conta</div></li>
+        <li class="action-item"><div class="action-dot dot-umber" style="width:14px;height:14px;font-size:8px">✓</div><div style="font-size:12.5px">Nicho: perfumaria, lifestyle adulto premium, gastronomia, moda 35+, bem-estar, decoração</div></li>
+        <li class="action-item"><div class="action-dot dot-umber" style="width:14px;height:14px;font-size:8px">✓</div><div style="font-size:12.5px">Mínimo 60% de audiência brasileira</div></li>
+        <li class="action-item"><div class="action-dot dot-umber" style="width:14px;height:14px;font-size:8px">✓</div><div style="font-size:12.5px">Taxa de engajamento ≥ 3% (não só seguidores)</div></li>
+        <li class="action-item"><div class="action-dot dot-umber" style="width:14px;height:14px;font-size:8px">✓</div><div style="font-size:12.5px">Histórico de posts sobre o segmento — não aceitar qualquer coisa</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin-bottom:.75rem">Brief mínimo obrigatório</div>
+      <ul class="action-list">
+        <li class="action-item"><div class="action-dot dot-sage" style="width:14px;height:14px;font-size:8px">!</div><div style="font-size:12.5px">Prazo de postagem máximo: 21 dias após recebimento do produto</div></li>
+        <li class="action-item"><div class="action-dot dot-sage" style="width:14px;height:14px;font-size:8px">!</div><div style="font-size:12.5px">Entregável mínimo: 1 Reel ou vídeo TikTok + 1 story de 15s</div></li>
+        <li class="action-item"><div class="action-dot dot-sage" style="width:14px;height:14px;font-size:8px">!</div><div style="font-size:12.5px">Cupom de rastreio personalizado obrigatório em bio ou swipe-up</div></li>
+        <li class="action-item"><div class="action-dot dot-sage" style="width:14px;height:14px;font-size:8px">!</div><div style="font-size:12.5px">1 repost para stories do @almiefragrancias</div></li>
+        <li class="action-item"><div class="action-dot dot-sage" style="width:14px;height:14px;font-size:8px">!</div><div style="font-size:12.5px">Sem assinatura de brief = sem envio de produto. Sem exceções.</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert-box alert-warning">
+    <div class="al-t">Por que Meta frio não funciona para a Almiê</div>
+    <div class="al-b">Perfumaria artesanal premium se vende pela experiência sensorial — algo que nenhum anúncio consegue replicar. O cliente precisa sentir antes de comprar. Meta Ads em tráfego frio gera cliques sem intenção real. A solução correta é usar influenciadores de nicho para criar o desejo (via conteúdo autêntico) e Meta apenas para remarketing de quem já visitou o site — esses já conhecem a marca e têm intenção de compra.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ SEMANA TIPO -->
+<section class="section" id="sec-semana">
+  <div class="section-title">A semana tipo<br><em>do casal fundador</em></div>
+  <p class="section-intro">Com dois fundadores em tempo integral, clareza de papéis é o que separa produtividade de sobrecarga. Esta rotina garante que todos os canais sejam trabalhados sem que nenhum seja negligenciado.</p>
+
+  <div class="sh">Divisão de papéis por perfil</div>
+  <div class="card-grid-2" style="margin-bottom:1.5rem">
+    <div class="card" style="border-top: 3px solid #2A4A8B">
+      <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#2A4A8B;margin-bottom:.75rem">Fundador A — Comercial e relacionamento</div>
+      <ul class="action-list">
+        <li class="action-item"><div class="action-dot" style="background:#2A4A8B;color:#fff;width:14px;height:14px;font-size:9px">·</div><div style="font-size:12.5px">Prospecção e visitas a revendedores (2×/semana)</div></li>
+        <li class="action-item"><div class="action-dot" style="background:#2A4A8B;color:#fff;width:14px;height:14px;font-size:9px">·</div><div style="font-size:12.5px">Atendimento e fechamento de vendas WhatsApp</div></li>
+        <li class="action-item"><div class="action-dot" style="background:#2A4A8B;color:#fff;width:14px;height:14px;font-size:9px">·</div><div style="font-size:12.5px">Check-in mensal com revendedores ativos</div></li>
+        <li class="action-item"><div class="action-dot" style="background:#2A4A8B;color:#fff;width:14px;height:14px;font-size:9px">·</div><div style="font-size:12.5px">Prospecção B2B corporativa (a partir mês 3)</div></li>
+        <li class="action-item"><div class="action-dot" style="background:#2A4A8B;color:#fff;width:14px;height:14px;font-size:9px">·</div><div style="font-size:12.5px">Gestão de influenciadores e cobranças</div></li>
+      </ul>
+    </div>
+    <div class="card" style="border-top: 3px solid #2A6B3A">
+      <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#2A6B3A;margin-bottom:.75rem">Fundador B — Produto, conteúdo e operação</div>
+      <ul class="action-list">
+        <li class="action-item"><div class="action-dot" style="background:#2A6B3A;color:#fff;width:14px;height:14px;font-size:9px">·</div><div style="font-size:12.5px">Produção, embalagem e envio de pedidos</div></li>
+        <li class="action-item"><div class="action-dot" style="background:#2A6B3A;color:#fff;width:14px;height:14px;font-size:9px">·</div><div style="font-size:12.5px">Controle e mapeamento de estoque por SKU</div></li>
+        <li class="action-item"><div class="action-dot" style="background:#2A6B3A;color:#fff;width:14px;height:14px;font-size:9px">·</div><div style="font-size:12.5px">Criação de conteúdo Instagram (2 posts + stories diários)</div></li>
+        <li class="action-item"><div class="action-dot" style="background:#2A6B3A;color:#fff;width:14px;height:14px;font-size:9px">·</div><div style="font-size:12.5px">Gestão do site: reviews, cross-sell, kits</div></li>
+        <li class="action-item"><div class="action-dot" style="background:#2A6B3A;color:#fff;width:14px;height:14px;font-size:9px">·</div><div style="font-size:12.5px">Desenvolvimento de novas fragrâncias</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sh">Rotina semanal sugerida</div>
+  <div class="week-grid" style="margin-bottom:1.5rem">
+    <div class="week-card">
+      <div class="week-day">Segunda</div>
+      <div class="week-person week-p-a">Fundador A</div>
+      <div class="week-task">Planejamento semanal · follow-up de pedidos · check-in com revendedores por WhatsApp</div>
+      <div style="margin-top:.5rem"></div>
+      <div class="week-person week-p-b">Fundador B</div>
+      <div class="week-task">Produção e preparação de pedidos · controle de estoque semanal</div>
+    </div>
+    <div class="week-card">
+      <div class="week-day">Terça</div>
+      <div class="week-person week-p-a">Fundador A</div>
+      <div class="week-task">Visita presencial a 1 ponto de venda potencial com kit e amostras</div>
+      <div style="margin-top:.5rem"></div>
+      <div class="week-person week-p-b">Fundador B</div>
+      <div class="week-task">Criação e programação dos 2 posts da semana · stories do dia</div>
+    </div>
+    <div class="week-card">
+      <div class="week-day">Quarta</div>
+      <div class="week-person week-p-a">Fundador A</div>
+      <div class="week-task">Atendimento WhatsApp · envio de propostas · reativação de inativos</div>
+      <div style="margin-top:.5rem"></div>
+      <div class="week-person week-p-b">Fundador B</div>
+      <div class="week-task">Embalagem e envio de pedidos · atualização do site (reviews, kits)</div>
+    </div>
+    <div class="week-card">
+      <div class="week-day">Quinta</div>
+      <div class="week-person week-p-a">Fundador A</div>
+      <div class="week-task">2ª visita comercial da semana ou prospecção B2B (mês 3+)</div>
+      <div style="margin-top:.5rem"></div>
+      <div class="week-person week-p-b">Fundador B</div>
+      <div class="week-task">Desenvolvimento de fragrância ou pesquisa de insumos para reposição</div>
+    </div>
+    <div class="week-card">
+      <div class="week-day">Sexta</div>
+      <div class="week-person week-p-a">Fundador A</div>
+      <div class="week-task">Fechamento de pendências · revisão de métricas (pedidos, conversão, cupons)</div>
+      <div style="margin-top:.5rem"></div>
+      <div class="week-person week-p-b">Fundador B</div>
+      <div class="week-task">Reabastecimento de estoque para a semana seguinte</div>
+    </div>
+    <div class="week-card" style="border-color: var(--parchment)">
+      <div class="week-day">Sábado (leve)</div>
+      <div class="week-person" style="color:var(--taupe)">Ambos · opcional</div>
+      <div class="week-task" style="color:var(--taupe)">Feira local, entrega especial ou evento se houver. Como regra: descanso. Sustentabilidade do casal é gestão estratégica.</div>
+    </div>
+  </div>
+
+  <div class="alert-box alert-warning">
+    <div class="al-t">Regra de ouro para casal fundador</div>
+    <div class="al-b">Definam pelo menos 1 momento por semana que é sagrado para não falar de negócio. Burnout de casal fundador é a causa mais comum de fechamento de negócio nascente — não é fraqueza, é gestão.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ SIMULADOR -->
+<section class="section" id="sec-simulador">
+  <div class="section-title">Simulador<br><em>de receita mensal</em></div>
+  <p class="section-intro">Ajuste os sliders para projetar diferentes cenários de crescimento. Os valores refletem o ticket médio de R$130 e a distribuição de canais do plano.</p>
+
+  <div class="card-grid-2" style="gap:2rem;align-items:start">
+    <div>
+      <div class="sh">Parâmetros</div>
+      <div class="sim-row">
+        <label>Vendas site (un./mês) <span class="val" id="l1">80</span></label>
+        <input type="range" min="20" max="500" value="80" step="10" id="s1" oninput="calcSim()">
+      </div>
+      <div class="sim-row">
+        <label>Ticket médio site <span class="val" id="l2">R$186</span></label>
+        <input type="range" min="130" max="300" value="186" step="10" id="s2" oninput="calcSim()">
+      </div>
+      <div class="sim-row">
+        <label>Revendedores ativos <span class="val" id="l3">3</span></label>
+        <input type="range" min="0" max="20" value="3" step="1" id="s3" oninput="calcSim()">
+      </div>
+      <div class="sim-row">
+        <label>Pedido médio/revendedor/mês <span class="val" id="l4">R$1.200</span></label>
+        <input type="range" min="400" max="3000" value="1200" step="100" id="s4" oninput="calcSim()">
+      </div>
+      <div class="sim-row">
+        <label>Venda direta (WhatsApp + eventos, un.) <span class="val" id="l5">20</span></label>
+        <input type="range" min="0" max="150" value="20" step="5" id="s5" oninput="calcSim()">
+      </div>
+      <div class="sim-row">
+        <label>Ticket médio venda direta <span class="val" id="l6">R$150</span></label>
+        <input type="range" min="100" max="300" value="150" step="10" id="s6" oninput="calcSim()">
+      </div>
+      <div class="sim-row">
+        <label>B2B corporativo (média mensal) <span class="val" id="l7">R$0</span></label>
+        <input type="range" min="0" max="10000" value="0" step="500" id="s7" oninput="calcSim()">
+      </div>
+    </div>
+    <div>
+      <div class="sh">Resultado</div>
+      <div class="sim-breakdown">
+        <div class="sim-b-item">
+          <div class="v" id="r1">R$14.880</div>
+          <div class="l">Site</div>
+        </div>
+        <div class="sim-b-item">
+          <div class="v" id="r2">R$3.600</div>
+          <div class="l">Atacado</div>
+        </div>
+        <div class="sim-b-item">
+          <div class="v" id="r3">R$3.000</div>
+          <div class="l">Direto</div>
+        </div>
+      </div>
+      <div class="sim-total">
+        <div>
+          <div class="label">Receita mensal estimada</div>
+          <div id="sim-status" style="font-size:12px;color:rgba(253,250,247,.5);margin-top:4px">Em crescimento</div>
+        </div>
+        <div class="amount" id="rtotal">R$21.480</div>
+      </div>
+      <div style="margin-top:1rem; background:var(--parchment); border-radius:2px; padding:1rem 1.25rem;">
+        <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin-bottom:.5rem">Frascos equivalentes</div>
+        <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:600;color:var(--espresso);letter-spacing:-.03em" id="rfrascos">~137</div>
+        <div style="font-size:12px;color:var(--taupe);margin-top:.25rem">Break-even: 300 · Meta mês 3: 500 · Meta dez: 1.000</div>
+        <div style="margin-top:.75rem;background:var(--sand);border-radius:2px;height:8px;overflow:hidden">
+          <div id="progbar" style="height:8px;background:var(--gold);border-radius:2px;transition:width .5s ease;width:14%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--taupe);margin-top:4px">
+          <span>0</span><span>300 (BE)</span><span>1.000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ ESCALA FUTURA -->
+<section class="section" id="sec-escala">
+  <div class="section-title">Escala futura<br><em>do mês 4 em diante</em></div>
+  <p class="section-intro">Com as metas de 3 meses batidas, a Almiê estará em posição de adicionar complexidade com segurança. O crescimento de 500 para 1.000 frascos/mês requer estrutura que dois fundadores sozinhos não sustentam — e está tudo bem planejar isso agora.</p>
+
+  <div class="sh">Gatilhos para escalar — condições, não prazos</div>
+  <div class="card-grid-3" style="margin-bottom:1.5rem">
+    <div class="card" style="border-top:3px solid var(--gold)">
+      <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin-bottom:.5rem">Gatilho 1</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:400;color:var(--espresso);margin-bottom:.5rem">Receita estável ≥ R$50k/mês por 2 meses consecutivos</div>
+      <div style="font-size:12.5px;color:var(--umber);line-height:1.5">Contratar primeiro freelancer: logística ou social media. Libera tempo do casal para estratégia e novos produtos.</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--umber)">
+      <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin-bottom:.5rem">Gatilho 2</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:400;color:var(--espresso);margin-bottom:.5rem">8+ revendedores ativos com pedido recorrente</div>
+      <div style="font-size:12.5px;color:var(--umber);line-height:1.5">Lançar Clube de Assinatura Bimestral com lista de espera construída. Iniciar com 30–40 assinantes.</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--sage)">
+      <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin-bottom:.5rem">Gatilho 3</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:400;color:var(--espresso);margin-bottom:.5rem">1 pedido B2B corporativo fechado</div>
+      <div style="font-size:12.5px;color:var(--umber);line-height:1.5">Montar proposta de Natal corporativo para 10+ empresas. Um único pedido de 100 un. = 10% da meta mensal em 1 negociação.</div>
+    </div>
+  </div>
+
+  <div class="sh">O que acontece de mês 4 a mês 12</div>
+  <div class="card" style="padding:0;overflow:hidden;margin-bottom:1.5rem">
+    <div style="display:grid;grid-template-columns:120px 1fr 1fr">
+      <div class="tracker-head">Período</div>
+      <div class="tracker-head">Volume</div>
+      <div class="tracker-head">Estrutura necessária</div>
+    </div>
+    <div class="tracker">
+      <div class="tracker-row" style="grid-template-columns:120px 1fr 1fr">
+        <div class="tracker-cell label">Meses 4–5</div>
+        <div class="tracker-cell">600–700 frascos/mês<br><span style="font-size:11px;color:var(--taupe)">R$78.000–91.000</span></div>
+        <div class="tracker-cell">Lançamento do clube de assinatura · 1 freela de logística · B2B com 3+ empresas abordadas</div>
+      </div>
+      <div class="tracker-row" style="grid-template-columns:120px 1fr 1fr">
+        <div class="tracker-cell label">Meses 6–8</div>
+        <div class="tracker-cell">750–850 frascos/mês<br><span style="font-size:11px;color:var(--taupe)">R$97.000–110.000</span></div>
+        <div class="tracker-cell">2ª produção em andamento · 12+ revendedores · Club com 60+ assinantes · 1–2 pedidos B2B fechados</div>
+      </div>
+      <div class="tracker-row" style="grid-template-columns:120px 1fr 1fr">
+        <div class="tracker-cell label">Meses 9–10</div>
+        <div class="tracker-cell">900 frascos/mês<br><span style="font-size:11px;color:var(--taupe)">R$117.000</span></div>
+        <div class="tracker-cell">Campanha de Natal B2B iniciada · Meta Ads remarketing + lookalike · Edição limitada "Holambra" planejada</div>
+      </div>
+      <div class="tracker-row" style="grid-template-columns:120px 1fr 1fr;background:var(--espresso)">
+        <div class="tracker-cell label" style="background:var(--espresso);color:var(--gold-light);font-weight:600">Mês 12</div>
+        <div class="tracker-cell" style="color:var(--white);font-weight:500">1.000 frascos/mês<br><span style="font-size:11px;color:var(--gold)">~R$130.000/mês bruto</span></div>
+        <div class="tracker-cell" style="color:rgba(253,250,247,.7)">Equipe pequena formada · todos os canais em velocidade de cruzeiro · clube estável · 2+ pedidos B2B/ano</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh">O que NÃO fazer antes dos gatilhos estarem ativados</div>
+  <div class="card-grid-2">
+    <div>
+      <div class="alert-box alert-danger" style="margin-bottom:.75rem">
+        <div class="al-t">Contratos pagos de influenciadores sem critério</div>
+        <div class="al-b">A lição já foi aprendida. Apenas influenciadores com audiência comprovadamente alinhada ao ICP, em permuta ou comissão — nunca mensalidade fixa antes de provar ROI.</div>
+      </div>
+      <div class="alert-box alert-danger" style="margin-bottom:0">
+        <div class="al-t">Marketplaces genéricos (Shopee, Mercado Livre)</div>
+        <div class="al-b">Conflito direto com posicionamento premium. O cliente que compra Almiê no Mercado Livre não é o mesmo que frequenta spa e valoriza Holambra. Proteger o posicionamento é proteger a margem.</div>
+      </div>
+    </div>
+    <div>
+      <div class="alert-box alert-warning" style="margin-bottom:.75rem">
+        <div class="al-t">Clube de assinatura antes de ter base de clientes estável</div>
+        <div class="al-b">O clube precisa de pelo menos 30 assinantes confirmados no lançamento para fazer sentido logístico e financeiro. Construir a lista de espera antes de abrir as inscrições.</div>
+      </div>
+      <div class="alert-box alert-warning" style="margin-bottom:0">
+        <div class="al-t">Escalar revendedores além da capacidade de suporte</div>
+        <div class="al-b">30 revendedores mal atendidos geram mais problema do que receita. Cada revendedor novo adiciona carga operacional. Crescer só quando os atuais estiverem funcionando bem.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const ids = ['visao','mes1','mes2','mes3','canais','influencia','semana','simulador','escala'];
+  btns[ids.indexOf(id)].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function fmt(n) {
+  return 'R$' + Math.round(n).toLocaleString('pt-BR');
+}
+
+function calcSim() {
+  const s1 = +document.getElementById('s1').value;
+  const s2 = +document.getElementById('s2').value;
+  const s3 = +document.getElementById('s3').value;
+  const s4 = +document.getElementById('s4').value;
+  const s5 = +document.getElementById('s5').value;
+  const s6 = +document.getElementById('s6').value;
+  const s7 = +document.getElementById('s7').value;
+
+  document.getElementById('l1').textContent = s1;
+  document.getElementById('l2').textContent = 'R$' + s2;
+  document.getElementById('l3').textContent = s3;
+  document.getElementById('l4').textContent = 'R$' + s4;
+  document.getElementById('l5').textContent = s5;
+  document.getElementById('l6').textContent = 'R$' + s6;
+  document.getElementById('l7').textContent = 'R$' + s7.toLocaleString('pt-BR');
+
+  const r1 = s1 * s2;
+  const r2 = s3 * s4;
+  const r3 = s5 * s6;
+  const r4 = s7;
+  const total = r1 + r2 + r3 + r4;
+  const frascos = Math.round((r1 / s2) * s1 / s1 * s1 + s5 + (r2 / 130));
+
+  document.getElementById('r1').textContent = fmt(r1);
+  document.getElementById('r2').textContent = fmt(r2);
+  document.getElementById('r3').textContent = fmt(r3);
+  document.getElementById('rtotal').textContent = fmt(total);
+
+  const frTotal = Math.round(s1 + s5 + (r2 / 130));
+  document.getElementById('rfrascos').textContent = '~' + frTotal.toLocaleString('pt-BR');
+
+  const pct = Math.min((frTotal / 1000) * 100, 100);
+  document.getElementById('progbar').style.width = pct + '%';
+
+  const st = document.getElementById('sim-status');
+  if (frTotal < 150) { st.textContent = 'Abaixo do break-even'; st.style.color = '#F09595'; }
+  else if (frTotal < 300) { st.textContent = 'Aproximando do break-even'; st.style.color = '#EF9F27'; }
+  else if (frTotal < 500) { st.textContent = 'Acima do break-even · Crescendo'; st.style.color = '#97C459'; }
+  else if (frTotal < 800) { st.textContent = 'Escala inicial · Ótimo ritmo'; st.style.color = '#5DCAA5'; }
+  else { st.textContent = 'Operação madura · Meta alcançada'; st.style.color = '#D4B47A'; }
+}
+
+calcSim();
+</script>
+</body>
+</html>
